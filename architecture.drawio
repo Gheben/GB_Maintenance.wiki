@@ -1,0 +1,550 @@
+<mxfile host="app.diagrams.net" agent="GB Maintenance internal docs" pages="5">
+  <diagram id="architecture" name="1. System Architecture">
+    <mxGraphModel dx="1406" dy="746" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" value="GB Maintenance - System Architecture" vertex="1">
+          <mxGeometry height="30" width="600" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Browser / Installed PWA&#xa;(React 18 + Vite, service worker)" vertex="1">
+          <mxGeometry height="70" width="180" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nginx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="frontend container&#xa;Nginx (static build + reverse proxy)" vertex="1">
+          <mxGeometry height="70" width="180" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="backend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="backend container&#xa;Express (Node 20), port 4680" vertex="1">
+          <mxGeometry height="70" width="180" x="40" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="8OpVJiC6FASt2e_fAAXZ-1" edge="1" parent="1" source="ws" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="uploads" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8OpVJiC6FASt2e_fAAXZ-2" edge="1" parent="1" source="ws" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="scheduler" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ws" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="wsService&#xa;(WebSocket, live UI updates)" vertex="1">
+          <mxGeometry height="70" width="180" x="300" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="8OpVJiC6FASt2e_fAAXZ-3" edge="1" parent="1" source="scheduler" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="probe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8OpVJiC6FASt2e_fAAXZ-4" edge="1" parent="1" source="scheduler" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="logs" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="scheduler" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="schedulerService&#xa;(reminders, recurring maintenance, reports)" vertex="1">
+          <mxGeometry height="70" width="200" x="560" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="8OpVJiC6FASt2e_fAAXZ-5" edge="1" parent="1" source="probe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="smtp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="probe" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="probeService&#xa;(60s tick: HTTP/TCP/ICMP/DNS/TLS probes)" vertex="1">
+          <mxGeometry height="70" width="220" x="840" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;boundedLbl=1;" value="PostgreSQL 16&#xa;(schema_migrations-versioned)" vertex="1">
+          <mxGeometry height="90" width="180" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="YyHIVGJE1nVtScVc9LlY-1" edge="1" parent="1" source="uploads" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="ldap" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uploads" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="uploads/ volume&#xa;(license docs, logos, supplier docs)" vertex="1">
+          <mxGeometry height="70" width="180" x="300" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="logs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="logs/ volume&#xa;(app.log via winston)" vertex="1">
+          <mxGeometry height="70" width="180" x="560" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="smtp" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="SMTP server&#xa;(nodemailer)" vertex="1">
+          <mxGeometry height="70" width="180" x="840" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="ldap" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="LDAP / Active Directory&#xa;(ldapjs bind/search)" vertex="1">
+          <mxGeometry height="70" width="180" x="300" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="saml" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="SAML 2.0 IdP&#xa;(node-saml)" vertex="1">
+          <mxGeometry height="70" width="180" x="560" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="external" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="External systems&#xa;(monitoring tools, scripts via API Key / Inbound Webhooks)" vertex="1">
+          <mxGeometry height="80" width="220" x="840" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="browser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;" target="nginx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1l" connectable="0" parent="1" style="text;html=1;fontSize=11;" value="HTTPS" vertex="1">
+          <mxGeometry height="20" width="60" x="130" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="nginx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;" target="backend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2l" connectable="0" parent="1" style="text;html=1;fontSize=11;" value="proxy_pass /api /ws /docs -&gt; :4680" vertex="1">
+          <mxGeometry height="20" width="260" x="230" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;" target="ws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;" target="postgres" value="pg pool (SQL)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="external" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;dashed=1;" target="backend" value="X-Api-Key / inbound webhook token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="ws" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;dashed=1;" target="browser" value="live broadcast">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="130" />
+              <mxPoint x="220" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="auth" name="2. Authentication Flows">
+    <mxGraphModel dx="1406" dy="746" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" value="GB Maintenance - Authentication Flows" vertex="1">
+          <mxGeometry height="30" width="600" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="User" vertex="1">
+          <mxGeometry height="60" width="160" x="500" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="loginform" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Login page (frontend)&#xa;local / LDAP / passkey / SSO redirect" vertex="1">
+          <mxGeometry height="70" width="200" x="480" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="loginroute" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="POST /api/auth/login&#xa;(rate-limited: 20/15min)" vertex="1">
+          <mxGeometry height="70" width="200" x="480" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="local" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Local account&#xa;bcrypt.compare(password, hash)" vertex="1">
+          <mxGeometry height="70" width="220" x="40" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="ldapauth" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="LDAP / Active Directory&#xa;ldapService bind + search" vertex="1">
+          <mxGeometry height="70" width="220" x="300" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="samlauth" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="SAML 2.0 SSO&#xa;IdP redirect + ACS callback" vertex="1">
+          <mxGeometry height="70" width="220" x="560" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="passkey" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Passkey / WebAuthn&#xa;usernameless assertion verify" vertex="1">
+          <mxGeometry height="70" width="220" x="820" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="totp" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="TOTP enabled for user?" vertex="1">
+          <mxGeometry height="80" width="160" x="500" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="jwt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="JWT issued&#xa;payload { sub, jti }, JWT_EXPIRES_IN (default 8h)" vertex="1">
+          <mxGeometry height="70" width="280" x="460" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="external" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="External system / script" vertex="1">
+          <mxGeometry height="60" width="200" x="900" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="apikeynote" parent="1" style="text;html=1;align=left;fontSize=11;fontColor=#666666;" value="Settings -&gt; API Keys -&gt; New API Key&#xa;(shown once, bcrypt-hashed, inherits owner role/permissions)" vertex="1">
+          <mxGeometry height="40" width="320" x="900" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="bearer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="Authorization: Bearer &lt;JWT&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="280" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="apikeyheader" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="X-Api-Key: gbm_..." vertex="1">
+          <mxGeometry height="60" width="240" x="900" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="middleware" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="requireAuth / requireApiKey / requireAuthOrApiKey&#xa;(incidents, maintenance, blackout accept either)" vertex="1">
+          <mxGeometry height="80" width="360" x="440" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="handler" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="req.user populated (id, role, permissions)&#xa;-&gt; protected route handler" vertex="1">
+          <mxGeometry height="70" width="280" x="480" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="au1" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="loginform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au2" edge="1" parent="1" source="loginform" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="loginroute">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au3" edge="1" parent="1" source="loginroute" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="local">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au4" edge="1" parent="1" source="loginroute" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="ldapauth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au5" edge="1" parent="1" source="loginroute" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="samlauth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au6" edge="1" parent="1" source="loginroute" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="passkey">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au7" edge="1" parent="1" source="local" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="totp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="au8" edge="1" parent="1" source="ldapauth" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="totp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au9" edge="1" parent="1" source="samlauth" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;" target="jwt" value="no TOTP step (federated)">
+          <mxGeometry relative="1" y="30" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="710" y="620" />
+              <mxPoint x="700" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="au10" edge="1" parent="1" source="passkey" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="jwt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="735" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="au11" edge="1" parent="1" source="totp" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;" target="jwt" value="verified / not enabled">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au12" edge="1" parent="1" source="jwt" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="bearer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au13" edge="1" parent="1" source="external" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="apikeyheader">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au14" edge="1" parent="1" source="bearer" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="middleware">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au15" edge="1" parent="1" source="apikeyheader" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="middleware">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="au16" edge="1" parent="1" source="middleware" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="notifications" name="3. Notification and Webhook Flows">
+    <mxGraphModel dx="1654" dy="878" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title3" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" value="GB Maintenance - Notification and Webhook Flows" vertex="1">
+          <mxGeometry height="30" width="700" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="trig1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Maintenance status change&#xa;(scheduled, started, completed, reopened, ...)" vertex="1">
+          <mxGeometry height="70" width="260" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="trig2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Incident created / resolved" vertex="1">
+          <mxGeometry height="70" width="260" x="340" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="trig3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Blackout period scheduled" vertex="1">
+          <mxGeometry height="70" width="260" x="640" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" value="notificationService&#xa;notifyMaintenance(id, eventType) / notifyIncident(id, eventType) / inline blackout notify" vertex="1">
+          <mxGeometry height="70" width="860" x="40" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="recipients" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Resolve recipients: asset/service owners, service_subscribers, user_targets (local/LDAP/group), maintenance_status_subscribers" vertex="1">
+          <mxGeometry height="70" width="860" x="40" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="email" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Email&#xa;sendEmailNotification()&#xa;nodemailer -&gt; SMTP" vertex="1">
+          <mxGeometry height="90" width="200" x="40" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="inapp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="In-App&#xa;sendInApp() -&gt; in_app_notifications&#xa;wsService.broadcast -&gt; bell icon" vertex="1">
+          <mxGeometry height="90" width="200" x="280" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="push" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Push&#xa;webpushService.sendToUser()&#xa;VAPID -&gt; Service Worker -&gt; OS notification" vertex="1">
+          <mxGeometry height="90" width="200" x="520" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="webhookout" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Outgoing Webhook&#xa;_dispatchWebhooks() reads settings.webhook_config&#xa;buildWebhookPayload(type) -&gt; axios POST" vertex="1">
+          <mxGeometry height="90" width="220" x="760" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="teams" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Microsoft Teams&#xa;(MessageCard JSON)" vertex="1">
+          <mxGeometry height="60" width="160" x="700" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="slack" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Slack&#xa;({ text })" vertex="1">
+          <mxGeometry height="60" width="160" x="880" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="generic" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Generic URL&#xa;(raw JSON)" vertex="1">
+          <mxGeometry height="60" width="160" x="1060" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="sep" parent="1" style="text;html=1;align=left;fontSize=16;fontStyle=1;fontColor=#d79b00;" value="Inbound Webhooks (reverse flow: external tool -&gt; GB Maintenance)" vertex="1">
+          <mxGeometry height="30" width="600" x="40" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="extTool" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="External monitoring tool&#xa;(Zabbix, Nagios, PRTG, scripts...)" vertex="1">
+          <mxGeometry height="80" width="220" x="40" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="tEFCdJSj7c1x3bV3XsxV-1" edge="1" parent="1" source="inboundcreate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="inboundupdate" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inboundcreate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="POST /api/inbound-webhooks/receive/:token&#xa;{ title, severity, asset_ids/slugs, service_ids/slugs, ticket_ref }&#xa;token verified via bcrypt (rate-limited 30/min)" vertex="1">
+          <mxGeometry height="100" width="340" x="340" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="incidentcreated" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Incident row created (status=investigating)&#xa;correlated assets -&gt; major_outage/partial_outage" vertex="1">
+          <mxGeometry height="100" width="300" x="740" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="inboundupdate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="POST /api/inbound-webhooks/receive/:token/:incidentId/updates&#xa;{ status, message }" vertex="1">
+          <mxGeometry height="80" width="340" x="340" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="timelineupdate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="incident_updates row appended&#xa;status: investigating -&gt; identified -&gt; monitoring -&gt; resolved" vertex="1">
+          <mxGeometry height="80" width="300" x="740" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="resolvedbox" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="if status = resolved:&#xa;resolved_at set, assets restored to operational,&#xa;incident_resolved notifications fired (feeds back into branches above)" vertex="1">
+          <mxGeometry height="90" width="700" x="340" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" edge="1" parent="1" source="trig1" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" edge="1" parent="1" source="trig2" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" edge="1" parent="1" source="trig3" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" edge="1" parent="1" source="svc" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="recipients">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" edge="1" parent="1" source="recipients" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" edge="1" parent="1" source="recipients" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="inapp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" edge="1" parent="1" source="recipients" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="push">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" edge="1" parent="1" source="svc" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="webhookout" value="always dispatched (no recipients needed)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="290" />
+              <mxPoint x="930" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n9" edge="1" parent="1" source="webhookout" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="teams">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" edge="1" parent="1" source="webhookout" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="slack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" edge="1" parent="1" source="webhookout" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="generic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" edge="1" parent="1" source="extTool" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="inboundcreate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" edge="1" parent="1" source="inboundcreate" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="incidentcreated">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" edge="1" parent="1" source="incidentcreated" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;fontSize=10;" target="svc" value="notifyIncident(&#39;incident_created&#39;)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1270" y="800" />
+              <mxPoint x="1270" y="225.06" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n16" edge="1" parent="1" source="inboundupdate" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="timelineupdate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n17" edge="1" parent="1" source="timelineupdate" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="resolvedbox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="incidentlifecycle" name="4. Incident Lifecycle">
+    <mxGraphModel dx="1406" dy="746" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title4" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" value="GB Maintenance - Incident Lifecycle (status timeline)" vertex="1">
+          <mxGeometry height="30" width="700" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="manual" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Manual&#xa;POST /api/incidents (UI, operator+)" vertex="1">
+          <mxGeometry height="70" width="220" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="auto" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="Automated&#xa;POST /api/inbound-webhooks/receive/:token" vertex="1">
+          <mxGeometry height="70" width="220" x="40" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontStyle=1;" value="investigating" vertex="1">
+          <mxGeometry height="70" width="200" x="340" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="s1note" parent="1" style="text;html=1;align=left;fontSize=10;fontColor=#666666;" value="severity critical/high -&gt; asset major_outage&#xa;severity medium/low -&gt; asset partial_outage&#xa;incident_created notifications fired" vertex="1">
+          <mxGeometry height="60" width="220" x="340" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;fontStyle=1;" value="identified" vertex="1">
+          <mxGeometry height="70" width="200" x="620" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;" value="monitoring" vertex="1">
+          <mxGeometry height="70" width="200" x="900" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" value="resolved" vertex="1">
+          <mxGeometry height="70" width="200" x="1180" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="s4note" parent="1" style="text;html=1;align=left;fontSize=10;fontColor=#666666;" value="resolved_at = NOW()&#xa;correlated assets -&gt; operational&#xa;incident_resolved notifications fired" vertex="1">
+          <mxGeometry height="60" width="220" x="1180" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="updatesnote" parent="1" style="text;html=1;align=left;fontSize=12;fontColor=#666666;" value="Each transition = a row in incident_updates (status + message + optional author)&#xa;Every route: UI &quot;Add update&quot; form OR inbound webhook .../updates call" vertex="1">
+          <mxGeometry height="50" width="700" x="340" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" edge="1" parent="1" source="manual" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" edge="1" parent="1" source="auto" style="edgeStyle=orthogonalEdgeStyle;html=1;" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;" target="s2" value="update(status)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;" target="s3" value="update(status)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=11;" target="s4" value="update(status=resolved)">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1000" y="140" />
+              <mxPoint x="1280" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l6" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;dashed=1;curved=1;" target="s4" value="can resolve directly from any state">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="360" />
+              <mxPoint x="1280" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="schema" name="5. Core Database Schema (simplified)">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1500" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title5" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" value="GB Maintenance - Core Database Schema (simplified, key tables only)" vertex="1">
+          <mxGeometry height="30" width="800" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="t_users" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="users&#xa;id, username, role, permissions,&#xa;auth_type, totp_enabled" vertex="1">
+          <mxGeometry height="90" width="220" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t_groups" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="local_groups&#xa;id, name, role, permissions" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t_apikeys" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="api_keys&#xa;id, key_prefix, key_hash,&#xa;owner_id -&gt; users" vertex="1">
+          <mxGeometry height="90" width="220" x="560" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t_inboundwh" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="inbound_webhooks&#xa;id, token_prefix, token_hash,&#xa;default_severity, owner_id -&gt; users" vertex="1">
+          <mxGeometry height="90" width="240" x="820" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t_assets" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="assets&#xa;id, slug, category, status,&#xa;owner_targets (jsonb), probe config" vertex="1">
+          <mxGeometry height="90" width="220" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t_services" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="services&#xa;id, slug, status, is_public,&#xa;owner_targets (jsonb)" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t_maint" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="maintenance_windows&#xa;id, status, type, impact_level,&#xa;scheduled_start/end, owner_approval_*" vertex="1">
+          <mxGeometry height="90" width="240" x="560" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t_blackout" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="blackout_periods&#xa;id, start_date, end_date,&#xa;service_ids[], asset_ids[]" vertex="1">
+          <mxGeometry height="90" width="220" x="840" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="t_incidents" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="incidents&#xa;id, title, severity, status,&#xa;started_at, resolved_at, ticket_ref" vertex="1">
+          <mxGeometry height="90" width="220" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="t_incassets" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;boundedLbl=1;" value="incident_assets&#xa;incident_id, asset_id" vertex="1">
+          <mxGeometry height="90" width="200" x="300" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="t_incservices" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;boundedLbl=1;" value="incident_services&#xa;incident_id, service_id" vertex="1">
+          <mxGeometry height="90" width="200" x="540" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="t_incupdates" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;boundedLbl=1;" value="incident_updates&#xa;incident_id, status, message,&#xa;created_by, created_at" vertex="1">
+          <mxGeometry height="90" width="220" x="780" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="t_licenses" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="licenses&#xa;id, name, expiry_date, approval_status,&#xa;supplier_id -&gt; suppliers" vertex="1">
+          <mxGeometry height="90" width="220" x="40" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="t_suppliers" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="suppliers&#xa;id, company, contract_*,&#xa;sla_resolution_hours" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="t_settings" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="settings&#xa;key/value (webhook_config,&#xa;general_config, smtp_config, ...)" vertex="1">
+          <mxGeometry height="90" width="240" x="560" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="t_tpl" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="notification_templates&#xa;event_type, subject_template,&#xa;body_html_template" vertex="1">
+          <mxGeometry height="90" width="220" x="840" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="t_notiflog" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="notification_log&#xa;event_type, channel, recipient, status" vertex="1">
+          <mxGeometry height="90" width="220" x="40" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="t_inapp" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="in_app_notifications&#xa;user_id, type, title, is_read" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="t_push" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="push_subscriptions&#xa;user_id, endpoint, p256dh, auth" vertex="1">
+          <mxGeometry height="90" width="220" x="560" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="t_audit" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;boundedLbl=1;" value="audit_log&#xa;user_id, action, entity_type,&#xa;entity_id, created_at" vertex="1">
+          <mxGeometry height="90" width="220" x="820" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="note5" parent="1" style="text;html=1;align=left;fontSize=11;fontColor=#666666;" value="Not shown: probe_results, asset_probes/service_probes, webauthn_credentials,&#xa;maintenance_owner_approvals, license_renewal_history, status_history, schema_migrations." vertex="1">
+          <mxGeometry height="40" width="700" x="40" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="t_apikeys" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="t_users" value="owner_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="t_inboundwh" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="t_users" value="owner_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" edge="1" parent="1" source="t_incassets" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="t_assets">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="370" />
+              <mxPoint x="150" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4" edge="1" parent="1" source="t_incassets" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="t_incidents">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" edge="1" parent="1" source="t_incservices" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;exitX=0.054;exitY=0.231;exitDx=0;exitDy=0;exitPerimeter=0;" target="t_services">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="400.75" />
+              <mxPoint x="540" y="265" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r6" edge="1" parent="1" source="t_incservices" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="t_incidents">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="360" />
+              <mxPoint x="150" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r7" edge="1" parent="1" source="t_incupdates" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="t_incidents">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="350" />
+              <mxPoint x="150" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r8" edge="1" parent="1" source="t_incidents" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;dashed=1;" target="t_users" value="created_by">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r9" edge="1" parent="1" source="t_licenses" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;" target="t_suppliers" value="supplier_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r10" edge="1" parent="1" source="t_inboundwh" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;dashed=1;" target="t_incidents" value="created via token (not FK)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="105" />
+              <mxPoint x="1120" y="490" />
+              <mxPoint x="150" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r11" edge="1" parent="1" source="t_settings" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=10;dashed=1;" target="t_tpl" value="config array (url, type, events)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
